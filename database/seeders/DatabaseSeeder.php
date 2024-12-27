@@ -6,12 +6,12 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    public function run(): void
+    public function run()
     {
         $this->call([
-            SectionsTableSeeder::class,
             PagesSeeder::class,
-            GaleryImagesSeeder::class,
+            GalleryImagesSeeder::class,
+            ProgrammesSeeder::class,
         ]);
     }
 }

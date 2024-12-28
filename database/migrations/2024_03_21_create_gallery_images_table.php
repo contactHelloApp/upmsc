@@ -8,16 +8,16 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::create('galery_images', function (Blueprint $table) {
+        Schema::create('gallery_images', function (Blueprint $table) {
             $table->id();
+            $table->string('path');
             $table->string('title');
-            $table->string('url');
             $table->timestamps();
         });
     }
 
     public function down()
     {
-        Schema::dropIfExists('galery_images');
+        Schema::dropIfExists('gallery_images');
     }
 };

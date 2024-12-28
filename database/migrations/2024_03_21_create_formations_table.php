@@ -11,6 +11,7 @@ return new class extends Migration
         Schema::create('formations', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->text('description')->nullable();
             $table->string('image');
             $table->enum('type', ['licence', 'master'])->default('licence');
             $table->timestamps();

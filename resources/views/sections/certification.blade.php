@@ -253,6 +253,14 @@
         gap: 2rem;
       }
 
+      .certification-content {
+        padding-right: 0;
+      }
+
+      .certification-features {
+        grid-template-columns: 1fr;
+      }
+
       .certification-right {
         padding-top: 0;
         height: auto;
@@ -270,12 +278,55 @@
     }
 
     @media (max-width: 768px) {
+      .certification-section {
+        padding: 4rem 1rem;
+      }
+
       .certification-header h2 {
-        font-size: 2.5rem;
+        font-size: 2rem;
+      }
+
+      .certification-header p {
+        font-size: 1rem;
       }
 
       .stats-container {
         grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .feature-card {
+        padding: 1.5rem;
+      }
+
+      .feature-card h4 {
+        font-size: 1.1rem;
+      }
+
+      .feature-card p {
+        font-size: 0.9rem;
+      }
+
+      .teacher-image-overlay h4 {
+        font-size: 1.2rem;
+      }
+
+      .teacher-image-overlay p {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .certification-header h2 {
+        font-size: 1.8rem;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      .stat-label {
+        font-size: 0.9rem;
       }
     }
   </style>

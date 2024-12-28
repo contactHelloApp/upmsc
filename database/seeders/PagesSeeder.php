@@ -36,12 +36,16 @@ class PagesSeeder extends Seeder
             ],
             [
                 'name' => 'form',
+                'hero_title' => 'Formulaire d\'inscription',
+                'hero_description' => 'Remplissez le formulaire pour nous rejoindre',
                 'hero_image' => '/images/heroes/hero_form.jpg',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'name' => 'contact',
+                'hero_title' => 'Contactez-nous',
+                'hero_description' => 'Nous sommes à votre écoute',
                 'hero_image' => '/images/heroes/hero__contact.jpg',
                 'created_at' => now(),
                 'updated_at' => now(),

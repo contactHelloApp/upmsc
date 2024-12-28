@@ -4,7 +4,7 @@
         <div class="gallery-grid">
             @foreach($galleryImages as $image)
                 <div class="gallery-item">
-                    <img src="{{ asset($image->url) }}" alt="{{ $image->title }}">
+                    <img src="{{ asset($image->path) }}" alt="{{ $image->title }}">
                     <div class="gallery-overlay">
                         <h3>{{ $image->title }}</h3>
                     </div>

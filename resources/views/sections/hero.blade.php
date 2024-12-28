@@ -1,7 +1,7 @@
 <section class="hero" id="accueil">
     <div class="hero-slider">
         <div class="hero-slide" style="background-image: url('{{ asset('images/heroes/hero1.jpg') }}')"></div>
-        <div class="hero-slide" style="background-image: url('{{ asset('images/heroes/hero2.jpg') }}')"></div>
+        <div class="hero-slide" style="background-image: url('{{ asset('images/heroes/hero_programme.jpg') }}')"></div>
         <div class="hero-slide" style="background-image: url('{{ asset('images/heroes/hero3.jpg') }}')"></div>
         {{-- <div class="hero-slide" style="background-image: url('{{ asset('images/heroes/hero4.jpg') }}')"></div> --}}
     </div>

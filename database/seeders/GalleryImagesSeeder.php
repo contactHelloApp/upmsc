@@ -60,6 +60,6 @@ class GalleryImagesSeeder extends Seeder
             ],
         ];
 
-        DB::table('gallery_images')->insert($images);
+        DB::table('galery_images')->insert($images);
     }
 }

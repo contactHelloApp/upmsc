@@ -98,14 +98,14 @@
                 <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                     <i class="bi bi-speedometer2"></i> Tableau de bord
                 </a>
-                <a href="{{ route('admin.home.edit') }}" class="nav-link {{ request()->routeIs('admin.home.edit') ? 'active' : '' }}">
+                <a href="{{ route('admin.pages.home.edit') }}" class="nav-link {{ request()->routeIs('admin.pages.home.edit') ? 'active' : '' }}">
                     <i class="bi bi-house"></i> Page d'accueil
                 </a>
-                <a href="{{ route('admin.about.edit') }}" class="nav-link {{ request()->routeIs('admin.about.edit') ? 'active' : '' }}">
-                    <i class="bi bi-info-circle"></i> À propos
+                <a href="{{ route('admin.programmes.edit') }}" class="nav-link {{ request()->routeIs('admin.programmes.edit') ? 'active' : '' }}">
+                    <i class="bi bi-book"></i> Page Programmes
                 </a>
-                <a href="{{ route('admin.contact.edit') }}" class="nav-link {{ request()->routeIs('admin.contact.edit') ? 'active' : '' }}">
-                    <i class="bi bi-envelope"></i> Contact
+                <a href="{{ route('admin.inscriptions.index') }}" class="nav-link {{ request()->routeIs('admin.inscriptions.*') ? 'active' : '' }}">
+                    <i class="bi bi-people"></i> Inscriptions
                 </a>
             </nav>
         </div>

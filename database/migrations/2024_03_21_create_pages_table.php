@@ -14,6 +14,8 @@ return new class extends Migration
             $table->string('hero_title')->nullable();
             $table->text('hero_description')->nullable();
             $table->string('hero_image')->nullable();
+            $table->string('hero_image_2')->nullable();
+            $table->string('hero_image_3')->nullable();
             $table->timestamps();
         });
     }

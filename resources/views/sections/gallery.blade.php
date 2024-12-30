@@ -2,12 +2,14 @@
     <div class="container">
         <h2>Notre Galerie</h2>
         <div class="gallery-grid">
-            @foreach($galleryImages as $image)
+            @foreach($gallery_images as $image)
                 <div class="gallery-item">
-                    <img src="{{ asset($image->path) }}" alt="{{ $image->title }}">
-                    <div class="gallery-overlay">
-                        <h3>{{ $image->title }}</h3>
-                    </div>
+                    <img src="{{ asset('storage/' . $image->path) }}" alt="{{ $image->title }}">
+                    @if($image->title)
+                        <div class="gallery-overlay">
+                            <h3>{{ $image->title }}</h3>
+                        </div>
+                    @endif
                 </div>
             @endforeach
         </div>

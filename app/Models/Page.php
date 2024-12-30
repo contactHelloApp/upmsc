@@ -10,6 +10,8 @@ class Page extends Model
         'name',
         'hero_title',
         'hero_description',
-        'hero_image'
+        'hero_image',
+        'hero_image_2',
+        'hero_image_3'
     ];
 }

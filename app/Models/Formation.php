@@ -8,8 +8,8 @@ class Formation extends Model
 {
     protected $fillable = [
         'name',
+        'type',
         'description',
-        'image',
-        'type'
+        'image'
     ];
 }

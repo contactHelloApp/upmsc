@@ -7,6 +7,16 @@
         <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary">Retour</a>
     </div>
 
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="accordion" id="sectionsAccordion">
         <!-- Section Héro -->
         <div class="accordion-item">
@@ -17,25 +27,26 @@
             </h2>
             <div id="heroSection" class="accordion-collapse collapse show" data-bs-parent="#sectionsAccordion">
                 <div class="accordion-body">
-                    <form action="{{ route('admin.sections.hero.update') }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('admin.pages.programmes.update') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
+                        <input type="hidden" name="section" value="hero">
                         <div class="mb-3">
                             <label for="hero_title" class="form-label">Titre principal</label>
                             <input type="text" class="form-control" id="hero_title" name="title"
-                                value="{{ $sections['hero']->content['title'] ?? '' }}">
+                                value="{{ $page->hero_title }}">
                         </div>
                         <div class="mb-3">
                             <label for="hero_subtitle" class="form-label">Sous-titre</label>
                             <input type="text" class="form-control" id="hero_subtitle" name="subtitle"
-                                value="{{ $sections['hero']->content['subtitle'] ?? '' }}">
+                                value="{{ $page->hero_description }}">
                         </div>
                         <div class="mb-3">
                             <label for="hero_image" class="form-label">Image de fond</label>
                             <input type="file" class="form-control" id="hero_image" name="image">
-                            @if(isset($sections['hero']->content['image']))
+                            @if($page->hero_image)
                                 <div class="mt-2">
-                                    <img src="{{ asset('storage/' . $sections['hero']->content['image']) }}"
+                                    <img src="{{ asset('storage/' . $page->hero_image) }}"
                                         class="img-thumbnail" style="max-height: 200px">
                                 </div>
                             @endif
@@ -56,7 +67,7 @@
             <div id="formationsList" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
                 <div class="accordion-body">
                     <div class="mb-3">
-                        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addFormationModal">
+                        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#formationModal">
                             <i class="bi bi-plus-circle"></i> Ajouter une formation
                         </button>
                     </div>
@@ -66,25 +77,23 @@
                             <thead>
                                 <tr>
                                     <th>Titre</th>
-                                    <th>Description</th>
-                                    <th>Durée</th>
+                                    <th>Cycle</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach($sections['formations']->content['formations'] ?? [] as $index => $formation)
+                                @foreach($formations as $formation)
                                 <tr>
-                                    <td>{{ $formation['title'] }}</td>
-                                    <td>{{ Str::limit($formation['description'], 100) }}</td>
-                                    <td>{{ $formation['duration'] }}</td>
+                                    <td>{{ $formation->name }}</td>
+                                    <td>{{ ucfirst($formation->type) }}</td>
                                     <td>
                                         <button class="btn btn-sm btn-warning edit-formation"
-                                            data-formation="{{ json_encode($formation) }}"
-                                            data-index="{{ $index }}">
+                                            data-formation="{{ $formation->toJson() }}"
+                                            data-id="{{ $formation->id }}">
                                             <i class="bi bi-pencil"></i>
                                         </button>
                                         <button class="btn btn-sm btn-danger delete-formation"
-                                            data-index="{{ $index }}">
+                                            data-id="{{ $formation->id }}">
                                             <i class="bi bi-trash"></i>
                                         </button>
                                     </td>
@@ -99,30 +108,39 @@
     </div>
 </div>
 
-<!-- Modal Ajout/Modification Formation -->
+<!-- Modal Formation -->
 <div class="modal fade" id="formationModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form id="formationForm" action="{{ route('admin.sections.formations.update') }}" method="POST">
+            <form action="{{ route('admin.formations.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
-                @method('PUT')
+                <input type="hidden" name="section" value="formations">
+                <input type="hidden" name="index" id="formationIndex">
                 <div class="modal-header">
                     <h5 class="modal-title">Gérer une formation</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <input type="hidden" name="index" id="formationIndex">
                     <div class="mb-3">
                         <label class="form-label">Titre</label>
-                        <input type="text" class="form-control" name="title" required>
+                        <input type="text" class="form-control" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Cycle</label>
+                        <select class="form-select" name="type" required>
+                            <option value="">Sélectionner un cycle</option>
+                            <option value="licence">Licence</option>
+                            <option value="master">Master</option>
+                        </select>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Description</label>
                         <textarea class="form-control" name="description" rows="3" required></textarea>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Durée</label>
-                        <input type="text" class="form-control" name="duration" required>
+                        <label class="form-label">Image</label>
+                        <input type="file" class="form-control" name="image" accept="image/*">
+                        <div id="preview-image" class="mt-2"></div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -136,67 +154,80 @@
 
 @push('scripts')
 <script>
-const formationModal = new bootstrap.Modal(document.getElementById('formationModal'));
-const formationForm = document.getElementById('formationForm');
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('formationModal');
+    const form = modal.querySelector('form');
 
-// Ouvrir le modal pour ajouter une formation
-document.querySelector('[data-bs-target="#addFormationModal"]').addEventListener('click', function() {
-    formationForm.reset();
-    document.getElementById('formationIndex').value = '';
-    document.querySelector('#formationModal .modal-title').textContent = 'Ajouter une formation';
-    formationModal.show();
-});
+    // Éditer une formation
+    document.querySelectorAll('.edit-formation').forEach(button => {
+        button.addEventListener('click', function() {
+            const formation = JSON.parse(this.dataset.formation);
+            const id = this.dataset.id;
 
-// Éditer une formation existante
-document.querySelectorAll('.edit-formation').forEach(button => {
-    button.addEventListener('click', function() {
-        const formation = JSON.parse(this.dataset.formation);
-        const index = this.dataset.index;
+            // Changer l'action et la méthode du formulaire pour l'édition
+            form.action = `/admin/formations/${id}`;
+            form.method = 'POST';
+            form.innerHTML += `@method('PUT')`;
 
-        formationForm.elements['title'].value = formation.title;
-        formationForm.elements['description'].value = formation.description;
-        formationForm.elements['duration'].value = formation.duration;
-        document.getElementById('formationIndex').value = index;
+            form.elements['name'].value = formation.name;
+            form.elements['type'].value = formation.type;
+            form.elements['description'].value = formation.description;
 
-        document.querySelector('#formationModal .modal-title').textContent = 'Modifier la formation';
-        formationModal.show();
+            // Afficher l'image existante
+            const previewDiv = document.getElementById('preview-image');
+            if (formation.image) {
+                previewDiv.innerHTML = `<img src="${formation.image}" class="img-thumbnail" style="max-height: 100px">`;
+            } else {
+                previewDiv.innerHTML = '';
+            }
+
+            form.elements['index'].value = id;
+            new bootstrap.Modal(modal).show();
+        });
     });
-});
 
-// Supprimer une formation
-document.querySelectorAll('.delete-formation').forEach(button => {
-    button.addEventListener('click', function() {
-        if (confirm('Voulez-vous vraiment supprimer cette formation ?')) {
-            const index = this.dataset.index;
-            fetch(`/admin/sections/formations/${index}`, {
-                method: 'DELETE',
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                    'Content-Type': 'application/json'
-                }
-            }).then(() => window.location.reload());
+    // Prévisualisation de l'image
+    form.elements['image'].addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        const previewDiv = document.getElementById('preview-image');
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewDiv.innerHTML = `<img src="${e.target.result}" class="img-thumbnail" style="max-height: 100px">`;
+            }
+            reader.readAsDataURL(file);
+        } else {
+            previewDiv.innerHTML = '';
         }
     });
-});
 
-// Gérer la soumission du formulaire
-formationForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    const index = document.getElementById('formationIndex').value;
-    const url = index ? `/admin/sections/formations/${index}` : '/admin/sections/formations';
+    // Supprimer une formation
+    document.querySelectorAll('.delete-formation').forEach(button => {
+        button.addEventListener('click', function() {
+            if (confirm('Voulez-vous vraiment supprimer cette formation ?')) {
+                const id = this.dataset.id;
+                fetch(`/admin/programmes/formations/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                }).then(response => response.json())
+                  .then(() => window.location.reload());
+            }
+        });
+    });
 
-    fetch(url, {
-        method: index ? 'PUT' : 'POST',
-        headers: {
-            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            title: this.elements['title'].value,
-            description: this.elements['description'].value,
-            duration: this.elements['duration'].value
-        })
-    }).then(() => window.location.reload());
+    // Réinitialiser le formulaire pour une nouvelle formation
+    modal.addEventListener('hidden.bs.modal', function() {
+        form.action = "{{ route('admin.formations.store') }}";
+        form.method = 'POST';
+        form.reset();
+        const methodInput = form.querySelector('input[name="_method"]');
+        if (methodInput) methodInput.remove();
+    });
 });
 </script>
 @endpush

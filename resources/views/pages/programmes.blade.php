@@ -2,7 +2,7 @@
 
 @section('content')
     <!-- Hero Section -->
-    <div class="programmes-hero" style="background-image: url('{{ asset($page->hero_image) }}')">
+    <div class="programmes-hero" style="background-image: url('{{ asset('storage/' . $page->hero_image) }}')">
         <div class="programmes-hero-content">
             <h1>{{ $page->hero_title }}</h1>
             <p>{{ $page->hero_description }}</p>

@@ -2,20 +2,25 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Admin\HomeController as AdminHomeController;
+use App\Http\Controllers\Admin\GalleryController;
+use App\Http\Controllers\Admin\ProgrammesController as AdminProgrammesController;
+use App\Http\Controllers\Admin\InscriptionController as AdminInscriptionController;
+use App\Http\Controllers\Admin\ContactController as AdminContactController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\InscriptionController;
-use App\Http\Controllers\PresentationController;
-use App\Http\Controllers\CertificationController;
-use App\Http\Controllers\ProgrammeController;
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Admin\ProgrammesController;
 
 // Routes publiques
-Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/', [PageController::class, 'index'])->name('home');
 Route::get('/programmes', [PageController::class, 'programmes'])->name('programmes');
 Route::get('/inscription', [PageController::class, 'inscription'])->name('inscription');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
-Route::get('/inscription/form', [InscriptionController::class, 'create'])->name('inscription.form');
-Route::post('/inscription', [InscriptionController::class, 'store'])->name('inscription.store');
+
+// Routes pour l'inscription
+Route::get('/inscription/form', [InscriptionController::class, 'showForm'])->name('inscription.form');
+Route::post('/inscription/store', [InscriptionController::class, 'store'])->name('inscription.store');
+Route::get('/inscription/success', [InscriptionController::class, 'success'])->name('inscription.success');
 
 // Routes d'administration
 Route::prefix('admin')->group(function () {
@@ -26,86 +31,65 @@ Route::prefix('admin')->group(function () {
     // Routes protégées
     Route::middleware(['auth', 'admin'])->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
-        Route::get('/home/edit', [AdminController::class, 'editHome'])->name('admin.home.edit');
-        Route::get('/about/edit', [AdminController::class, 'editAbout'])->name('admin.about.edit');
-        Route::get('/contact/edit', [AdminController::class, 'editContact'])->name('admin.contact.edit');
         Route::post('/logout', [AdminController::class, 'logout'])->name('admin.logout');
-        Route::put('/admin/home/update', [AdminController::class, 'updateHome'])->name('admin.home.update');
 
-        // Routes pour la modification des sections
-        Route::prefix('admin/sections')->name('admin.sections.')->group(function () {
-            Route::get('/hero/edit', [AdminController::class, 'editHeroSection'])->name('hero.edit');
-            Route::get('/presentation/edit', [AdminController::class, 'editPresentationSection'])->name('presentation.edit');
-            Route::get('/programmes/edit', [AdminController::class, 'editProgrammesSection'])->name('programmes.edit');
-            Route::get('/certification/edit', [AdminController::class, 'editCertificationSection'])->name('certification.edit');
-            Route::get('/inscription/edit', [AdminController::class, 'editInscriptionSection'])->name('inscription.edit');
-            Route::get('/gallery/edit', [AdminController::class, 'editGallerySection'])->name('gallery.edit');
+        // Routes pour la page d'accueil
+        Route::get('/pages/home/edit', [AdminHomeController::class, 'edit'])
+            ->name('admin.pages.home.edit');
+        Route::put('/pages/home', [AdminHomeController::class, 'update'])
+            ->name('admin.pages.home.update');
 
-            Route::put('/hero/update', [AdminController::class, 'updateHeroSection'])->name('hero.update');
-            Route::put('/presentation/update', [AdminController::class, 'updatePresentationSection'])->name('presentation.update');
-            Route::put('/programmes/update', [AdminController::class, 'updateProgrammesSection'])->name('programmes.update');
-            Route::put('/certification/update', [AdminController::class, 'updateCertificationSection'])->name('certification.update');
-            Route::put('/inscription/update', [AdminController::class, 'updateInscriptionSection'])->name('inscription.update');
-            Route::put('/gallery/update', [AdminController::class, 'updateGallerySection'])->name('gallery.update');
-        });
-    });
-});
+        // Routes pour les autres pages
+        Route::get('/pages/programmes/edit', [AdminProgrammesController::class, 'edit'])
+            ->name('admin.programmes.edit');
+        Route::put('/pages/programmes', [AdminProgrammesController::class, 'update'])
+            ->name('admin.pages.programmes.update');
 
-// Il faut ajouter les routes pour l'administration
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    // Routes de listing
-    Route::get('/presentations', [AdminController::class, 'presentations'])->name('presentations');
-    Route::get('/certifications', [AdminController::class, 'certifications'])->name('certifications');
-    Route::get('/programmes', [AdminController::class, 'programmes'])->name('programmes');
+        Route::get('/pages/inscription/edit', [AdminInscriptionController::class, 'edit'])
+            ->name('admin.inscription.edit');
+        Route::put('/pages/inscription', [AdminInscriptionController::class, 'update'])
+            ->name('admin.inscription.update');
 
-    // Routes CRUD pour chaque section avec le bon préfixe de nom
-    Route::resource('presentation', PresentationController::class)->names([
-        'index' => 'presentation.index',
-        'create' => 'presentation.create',
-        'store' => 'presentation.store',
-        'edit' => 'presentation.edit',
-        'update' => 'presentation.update',
-        'destroy' => 'presentation.destroy',
-    ]);
+        Route::get('/pages/contact/edit', [AdminContactController::class, 'edit'])
+            ->name('admin.contact.edit');
+        Route::put('/pages/contact', [AdminContactController::class, 'update'])
+            ->name('admin.contact.update');
 
-    Route::resource('certification', CertificationController::class)->names([
-        'index' => 'certification.index',
-        'create' => 'certification.create',
-        'store' => 'certification.store',
-        'edit' => 'certification.edit',
-        'update' => 'certification.update',
-        'destroy' => 'certification.destroy',
-    ]);
+        // Routes pour la galerie
+        Route::put('/gallery', [GalleryController::class, 'update'])
+            ->name('admin.gallery.update');
+        Route::delete('/gallery/images/{id}', [GalleryController::class, 'destroy'])
+            ->name('admin.gallery.destroy');
 
-    Route::resource('programme', ProgrammeController::class)->names([
-        'index' => 'programme.index',
-        'create' => 'programme.create',
-        'store' => 'programme.store',
-        'edit' => 'programme.edit',
-        'update' => 'programme.update',
-        'destroy' => 'programme.destroy',
-    ]);
+        // Routes pour la gestion des inscriptions
+        Route::get('/inscriptions', [AdminInscriptionController::class, 'index'])
+            ->name('admin.inscriptions.index');
+        Route::get('/inscriptions/{inscription}', [AdminInscriptionController::class, 'show'])
+            ->name('admin.inscriptions.show');
+        Route::put('/inscriptions/{inscription}/status', [AdminInscriptionController::class, 'updateStatus'])
+            ->name('admin.inscriptions.updateStatus');
+        Route::get('/inscriptions/{inscription}/download', [AdminInscriptionController::class, 'download'])
+            ->name('admin.inscriptions.download');
 
-    // Pages d'édition principales
-    Route::get('/home/edit', [AdminController::class, 'editHome'])->name('home.edit');
-    Route::get('/programmes/edit', [AdminController::class, 'editProgrammes'])->name('programmes.edit');
-    Route::get('/contact/edit', [AdminController::class, 'editContact'])->name('contact.edit');
+        Route::get('/programmes/edit', [ProgrammesController::class, 'edit'])
+            ->name('admin.programmes.edit');
+        Route::put('/programmes', [ProgrammesController::class, 'update'])
+            ->name('admin.formations.update');
+        Route::delete('/programmes/formations/{id}', [ProgrammesController::class, 'deleteFormation'])
+            ->name('admin.formations.delete');
 
-    Route::get('/inscription/edit', [AdminController::class, 'editInscription'])->name('inscription.edit');
-    Route::put('/sections/inscription/documents', [AdminController::class, 'updateInscriptionDocuments'])
-        ->name('sections.inscription.documents.update');
+        // Routes pour la gestion des formations
+        Route::get('/admin/formations', [ProgrammesController::class, 'edit'])
+            ->name('admin.formations.edit');
+        Route::post('/admin/formations', [ProgrammesController::class, 'store'])
+            ->name('admin.formations.store');
+        Route::put('/admin/formations/{id}', [ProgrammesController::class, 'update'])
+            ->name('admin.formations.update');
+        Route::delete('/admin/formations/{id}', [ProgrammesController::class, 'deleteFormation'])
+            ->name('admin.formations.delete');
 
-    // Routes pour la gestion des formations
-    Route::prefix('sections')->name('sections.')->group(function () {
-        // Routes existantes pour les sections
-        Route::put('/hero/update', [AdminController::class, 'updateHeroSection'])->name('hero.update');
-        Route::put('/gallery/update', [AdminController::class, 'updateGallerySection'])->name('gallery.update');
-
-        // Nouvelles routes pour les formations
-        Route::get('/formations', [AdminController::class, 'getFormations'])->name('formations.index');
-        Route::post('/formations', [AdminController::class, 'storeFormation'])->name('formations.store');
-        Route::put('/formations/{index}', [AdminController::class, 'updateFormation'])->name('formations.update');
-        Route::delete('/formations/{index}', [AdminController::class, 'deleteFormation'])->name('formations.destroy');
-        Route::put('/formations', [AdminController::class, 'updateFormations'])->name('formations.update');
+        // Route pour la mise à jour du hero
+        Route::put('/pages/programmes/hero', [ProgrammesController::class, 'updateHero'])
+            ->name('admin.pages.programmes.update');
     });
 });

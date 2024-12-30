@@ -1,4 +1,47 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // Déplacer le code du menu mobile au début pour s'assurer qu'il est initialisé en premier
+    const menuToggle = document.getElementById('mobile-menu');
+    const navbarMenu = document.querySelector('.navbar-menu');
+
+    if (menuToggle && navbarMenu) {  // Vérifier si les éléments existent
+        // Créer et ajouter l'overlay au body s'il n'existe pas déjà
+        let overlay = document.querySelector('.menu-overlay');
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.className = 'menu-overlay';
+            document.body.appendChild(overlay);
+        }
+
+        // Fonction pour fermer le menu
+        function closeMenu() {
+            navbarMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            menuToggle.classList.remove('active');
+        }
+
+        // Gérer le clic sur le bouton menu
+        menuToggle.addEventListener('click', function() {
+            navbarMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Fermer le menu quand on clique sur l'overlay
+        overlay.addEventListener('click', closeMenu);
+
+        // Fermer le menu quand on clique sur un lien
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // Fermer le menu quand on redimensionne l'écran au-dessus de 768px
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeMenu();
+            }
+        });
+    }
+
     // Précharger les images
     const heroSlides = document.querySelectorAll('.hero-slide');
     heroSlides.forEach(slide => {
@@ -57,80 +100,43 @@ document.addEventListener('DOMContentLoaded', function() {
 
     stats.forEach(stat => observerStats.observe(stat));
 
-    const menuToggle = document.getElementById('mobile-menu');
-    const navbarMenu = document.querySelector('.navbar-menu');
+    // Add intersection observer for smooth reveal
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        },
+        { threshold: 0.1 }
+    );
 
-    // Créer et ajouter l'overlay au body
-    const overlay = document.createElement('div');
-    overlay.className = 'menu-overlay';
-    document.body.appendChild(overlay);
+    document.querySelectorAll(".gallery-item").forEach((item) => {
+        observer.observe(item);
 
-    // Fonction pour fermer le menu
-    function closeMenu() {
-        navbarMenu.classList.remove('active');
-        overlay.classList.remove('active');
-        menuToggle.classList.remove('active');
-    }
-
-    // Gérer le clic sur le bouton menu
-    menuToggle.addEventListener('click', function() {
-        navbarMenu.classList.toggle('active');
-        overlay.classList.toggle('active');
-        menuToggle.classList.toggle('active');
+        // Add click handler for future lightbox implementation
+        item.addEventListener("click", () => {
+            item.classList.add("clicked");
+            // Future lightbox implementation can go here
+        });
     });
 
-    // Fermer le menu quand on clique sur l'overlay
-    overlay.addEventListener('click', closeMenu);
+    // Add intersection observer for smooth reveal
+    const observerOptions = {
+        threshold: 0.1,
+    };
 
-    // Fermer le menu quand on clique sur un lien
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', closeMenu);
+    const contactObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll(".fade-in-up").forEach((element) => {
+        contactObserver.observe(element);
     });
-
-    // Fermer le menu quand on redimensionne l'écran au-dessus de 768px
-    window.addEventListener('resize', function() {
-        if (window.innerWidth > 768) {
-            closeMenu();
-        }
-    });
-});
-
-// Add intersection observer for smooth reveal
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = "1";
-        entry.target.style.transform = "translateY(0)";
-      }
-    });
-  },
-  { threshold: 0.1 }
-);
-
-document.querySelectorAll(".gallery-item").forEach((item) => {
-  observer.observe(item);
-
-  // Add click handler for future lightbox implementation
-  item.addEventListener("click", () => {
-    item.classList.add("clicked");
-    // Future lightbox implementation can go here
-  });
-});
-
-// Add intersection observer for smooth reveal
-const observerOptions = {
-  threshold: 0.1,
-};
-
-const contactObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-    }
-  });
-}, observerOptions);
-
-document.querySelectorAll(".fade-in-up").forEach((element) => {
-  contactObserver.observe(element);
 });

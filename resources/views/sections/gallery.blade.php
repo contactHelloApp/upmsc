@@ -1,7 +1,7 @@
-<section class="gallery">
+<section class="gallery" id="gallery-section">
     <div class="container">
         <h2>Notre Galerie</h2>
-        <div class="gallery-grid">
+        <div class="gallery-grid" id="gallery-content">
             @foreach($gallery_images as $image)
                 <div class="gallery-item">
                     <img src="{{ asset('storage/' . $image->path) }}" alt="{{ $image->title }}">
@@ -12,6 +12,10 @@
                     @endif
                 </div>
             @endforeach
+        </div>
+
+        <div class="gallery-pagination" id="gallery-pagination">
+            {{ $gallery_images->links('pagination::bootstrap-5') }}
         </div>
     </div>
 </section>

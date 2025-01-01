@@ -591,7 +591,7 @@
     }
 }
 
-/* Styles pour la lightbox */
+/* Styles améliorés pour la lightbox */
 .lightbox {
     display: none;
     position: fixed;
@@ -600,13 +600,14 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.9);
+    background-color: rgba(0, 0, 0, 0.95); /* Fond plus sombre */
     display: flex;
     justify-content: center;
     align-items: center;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s ease;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(8px); /* Effet de flou sur l'arrière-plan */
 }
 
 .lightbox.active {
@@ -616,10 +617,12 @@
 
 .lightbox-content {
     max-width: 90%;
-    max-height: 90vh;
+    max-height: 85vh;
     object-fit: contain;
     transform: scale(0.95);
-    transition: transform 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
 }
 
 .lightbox.active .lightbox-content {
@@ -632,27 +635,257 @@
     right: 30px;
     color: #fff;
     font-size: 40px;
+    font-weight: 300;
     cursor: pointer;
     z-index: 1000;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.lightbox-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+    background-color: rgba(255, 0, 0, 0.8);
 }
 
 .lightbox-caption {
     position: absolute;
     bottom: 20px;
-    left: 0;
-    right: 0;
+    left: 50%;
+    transform: translateX(-50%);
     text-align: center;
     color: white;
-    padding: 10px;
-    background-color: rgba(0, 0, 0, 0.5);
+    padding: 12px 24px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 30px;
+    font-size: 1.1rem;
+    max-width: 80%;
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    transform: translateX(-50%) translateY(20px);
+}
+
+.lightbox.active .lightbox-caption {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Animation de chargement pour l'image */
+.lightbox-content.loading {
+    opacity: 0;
+}
+
+/* Styles pour les contrôles de navigation (optionnels pour plus tard) */
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+    pointer-events: none;
+}
+
+.lightbox-nav button {
+    background: rgba(0, 0, 0, 0.4);
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    pointer-events: auto;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.lightbox-nav button:hover {
+    background: rgba(255, 0, 0, 0.8);
+    opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .lightbox-content {
+        max-width: 95%;
+        max-height: 90vh;
+    }
+
+    .lightbox-close {
+        top: 10px;
+        right: 10px;
+        font-size: 30px;
+    }
+
+    .lightbox-caption {
+        font-size: 1rem;
+        padding: 8px 16px;
+    }
 }
 
 /* Amélioration des styles de la galerie */
 .gallery-item {
     cursor: pointer;
     transition: transform 0.3s ease;
+    overflow: hidden; /* Assure que l'image ne dépasse pas de la carte */
+    height: 200px; /* Ajuste la hauteur des cartes */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Assure que l'image couvre toute la carte sans être déformée */
+    transition: transform 0.3s ease;
 }
 
 .gallery-item:hover {
     transform: scale(1.02);
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05); /* Ajoute un léger zoom sur l'image au survol */
+}
+
+/* Styles pour la pagination de la galerie */
+.gallery-pagination {
+    margin-top: 3rem;
+}
+
+.gallery-pagination .pagination {
+    justify-content: center;
+    gap: 8px;
+}
+
+.gallery-pagination .page-item .page-link {
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    border: none;
+    padding: 0;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    font-size: 1rem;
+}
+
+/* Style pour les flèches précédent/suivant */
+.gallery-pagination .page-item:first-child .page-link,
+.gallery-pagination .page-item:last-child .page-link {
+    background-color: white;
+    font-size: 1.2rem;
+    width: 48px;
+    height: 48px;
+}
+
+/* Style pour la page active */
+.gallery-pagination .page-item.active .page-link {
+    background-color: var(--accent);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 3px 6px rgba(255, 0, 0, 0.2);
+}
+
+/* Effets de survol */
+.gallery-pagination .page-item .page-link:hover:not(.disabled) {
+    background-color: white;
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-pagination .page-item.active .page-link:hover {
+    transform: scale(1.1);
+    background-color: var(--accent);
+    color: white;
+}
+
+/* Style pour les boutons désactivés */
+.gallery-pagination .page-item.disabled .page-link {
+    background-color: #f8f9fa;
+    color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+    box-shadow: none;
+}
+
+/* Style pour les points de suspension */
+.gallery-pagination .page-item .page-link[rel="prev"],
+.gallery-pagination .page-item .page-link[rel="next"] {
+    background-color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .gallery-pagination {
+        margin-top: 2rem;
+    }
+
+    .gallery-pagination .page-item .page-link {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+
+    .gallery-pagination .page-item:first-child .page-link,
+    .gallery-pagination .page-item:last-child .page-link {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+    }
+
+    .gallery-pagination .pagination {
+        gap: 6px;
+    }
+}
+
+/* Pour les très petits écrans */
+@media (max-width: 380px) {
+    .gallery-pagination .page-item .page-link {
+        width: 35px;
+        height: 35px;
+        font-size: 0.85rem;
+    }
+
+    .gallery-pagination .page-item:first-child .page-link,
+    .gallery-pagination .page-item:last-child .page-link {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .gallery-pagination .pagination {
+        gap: 4px;
+    }
+}
+
+/* Animation de chargement pour la galerie */
+.gallery-grid.loading {
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+/* Améliorer la transition entre les pages */
+.gallery-grid {
+    transition: opacity 0.3s ease;
+}
+
+/* Style pour le conteneur de la galerie */
+#gallery-content {
+    min-height: 400px; /* Évite les sauts de page */
 }

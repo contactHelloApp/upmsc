@@ -14,8 +14,8 @@ class PageController extends Controller
         // Récupérer les données de la page d'accueil
         $page = Page::where('name', 'home')->first();
 
-        // Récupérer les images de la galerie
-        $gallery_images = GalleryImage::all();
+        // Récupérer les images de la galerie avec pagination
+        $gallery_images = GalleryImage::paginate(6);
 
         return view('pages.home', compact('page', 'gallery_images'));
     }

@@ -150,10 +150,20 @@ document.addEventListener('DOMContentLoaded', function() {
             const img = item.querySelector('img');
             const title = item.querySelector('.gallery-overlay h3')?.textContent || '';
 
-            lightboxImg.src = img.src;
-            lightboxCaption.textContent = title;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Empêche le défilement
+            // Ajouter la classe loading
+            lightboxImg.classList.add('loading');
+
+            // Précharger l'image
+            const fullImage = new Image();
+            fullImage.src = img.src;
+
+            fullImage.onload = () => {
+                lightboxImg.src = fullImage.src;
+                lightboxImg.classList.remove('loading');
+                lightbox.classList.add('active');
+                lightboxCaption.textContent = title;
+                document.body.style.overflow = 'hidden';
+            };
         });
     });
 
@@ -178,4 +188,79 @@ document.addEventListener('DOMContentLoaded', function() {
             document.body.style.overflow = '';
         }
     });
+
+    // Remplacer le code existant de gestion de pagination par celui-ci
+    function initGalleryPagination() {
+        document.querySelectorAll('.gallery-pagination a').forEach(link => {
+            link.addEventListener('click', async function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+
+                try {
+                    // Ajouter une classe pour l'animation de chargement
+                    document.getElementById('gallery-content').classList.add('loading');
+
+                    // Faire la requête AJAX
+                    const response = await fetch(href);
+                    const html = await response.text();
+
+                    // Créer un DOM temporaire pour extraire le contenu
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+
+                    // Mettre à jour le contenu de la galerie
+                    const newGalleryContent = doc.getElementById('gallery-content').innerHTML;
+                    document.getElementById('gallery-content').innerHTML = newGalleryContent;
+
+                    // Mettre à jour la pagination
+                    const newPagination = doc.getElementById('gallery-pagination').innerHTML;
+                    document.getElementById('gallery-pagination').innerHTML = newPagination;
+
+                    // Mettre à jour l'URL sans recharger la page
+                    window.history.pushState({}, '', href);
+
+                    // Réinitialiser les événements de la lightbox
+                    initLightbox();
+                    // Réinitialiser les événements de pagination
+                    initGalleryPagination();
+
+                } catch (error) {
+                    console.error('Erreur lors du chargement de la page:', error);
+                } finally {
+                    // Retirer la classe de chargement
+                    document.getElementById('gallery-content').classList.remove('loading');
+                }
+            });
+        });
+    }
+
+    // Fonction pour initialiser la lightbox
+    function initLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.querySelector('.lightbox-caption');
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                const title = item.querySelector('.gallery-overlay h3')?.textContent || '';
+
+                lightboxImg.classList.add('loading');
+
+                const fullImage = new Image();
+                fullImage.src = img.src;
+
+                fullImage.onload = () => {
+                    lightboxImg.src = fullImage.src;
+                    lightboxImg.classList.remove('loading');
+                    lightbox.classList.add('active');
+                    lightboxCaption.textContent = title;
+                    document.body.style.overflow = 'hidden';
+                };
+            });
+        });
+    }
+
+    initLightbox();
+    initGalleryPagination();
 });

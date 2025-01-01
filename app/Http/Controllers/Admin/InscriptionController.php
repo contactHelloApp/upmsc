@@ -10,6 +10,7 @@ use PDF;
 use ZipStream\ZipStream;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\InscriptionStatusMail;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class InscriptionController extends Controller
 {

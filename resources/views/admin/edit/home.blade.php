@@ -114,7 +114,7 @@
                             <div class="col-md-4 gallery-item" data-image-id="{{ $image->id }}">
                                 <div class="card h-100">
                                     <div class="card-img-container" style="height: 200px; overflow: hidden;">
-                                        <img src="{{ asset($image->path) }}"
+                                        <img src="{{ asset('storage/' . $image->path) }}"
                                              class="card-img-top"
                                              alt="{{ $image->title }}"
                                              style="width: 100%; height: 100%; object-fit: cover;">

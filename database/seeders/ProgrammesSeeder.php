@@ -54,4 +54,15 @@ class ProgrammesSeeder extends Seeder
 
         DB::table('formations')->insert($programmes);
     }
+
+    public function down()
+    {
+        DB::table('formations')->whereIn('name', [
+            'Gestion',
+            'Droit',
+            'Ingénierie',
+            'Droits des Affaires et Fiscalité',
+            'Audit et Contrôle de Gestion',
+        ])->delete();
+    }
 }

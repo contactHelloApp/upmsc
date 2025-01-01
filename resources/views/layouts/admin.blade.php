@@ -90,7 +90,7 @@
     <div class="admin-container">
         <div class="sidebar">
             <div class="sidebar-header">
-                <img src="{{ asset('images/logo.png') }}" alt="UPMSC Logo">
+                <img src="{{ asset('images/logo/logo.png') }}" alt="UPMSC Logo">
                 <h5>Administration</h5>
             </div>
 
@@ -142,5 +142,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('scripts')
 </body>
 </html>

@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Inscription;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use PDF;
 use ZipStream\ZipStream;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\InscriptionStatusMail;
@@ -51,7 +50,7 @@ class InscriptionController extends Controller
     public function download(Inscription $inscription)
     {
         // Générer le PDF des informations
-        $pdf = PDF::loadView('admin.inscriptions.pdf', compact('inscription'));
+        $pdf = Pdf::loadView('admin.inscriptions.pdf', compact('inscription'));
         $pdfContent = $pdf->output();
 
         // Préparer le ZIP

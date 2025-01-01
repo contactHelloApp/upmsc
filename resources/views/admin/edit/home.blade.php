@@ -145,12 +145,17 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('Script de suppression des images chargé.');
+
     // Gestion de la suppression des images existantes
     document.querySelectorAll('.delete-gallery-image').forEach(button => {
         button.addEventListener('click', function() {
+            console.log('Bouton de suppression cliqué.');
             if(confirm('Voulez-vous vraiment supprimer cette image ?')) {
                 const imageId = this.dataset.imageId;
-                fetch(`/admin/gallery/images/${imageId}`, {
+                // Utilisation du helper route pour générer l'URL correcte
+                const url = `{{ route('admin.gallery.destroy', ['id' => '__ID__']) }}`.replace('__ID__', imageId);
+                fetch(url, {
                     method: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': '{{ csrf_token() }}',
@@ -161,9 +166,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 .then(data => {
                     if(data.success) {
                         this.closest('.gallery-item').remove();
+                        console.log(`Image ${imageId} supprimée avec succès.`);
+                    } else {
+                        alert('Erreur lors de la suppression de l\'image.');
+                        console.error('Erreur:', data);
                     }
                 })
-                .catch(error => console.error('Erreur:', error));
+                .catch(error => {
+                    console.error('Erreur:', error);
+                    alert('Une erreur est survenue.');
+                });
             }
         });
     });
@@ -194,6 +206,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Ajouter l'événement de suppression au nouveau bouton
         newInput.querySelector('.remove-image-input').addEventListener('click', function() {
+            console.log('Bouton de suppression de nouvelle image cliqué.');
             newInput.remove();
         });
     });
@@ -201,6 +214,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Ajouter les événements de suppression aux boutons existants
     document.querySelectorAll('.remove-image-input').forEach(button => {
         button.addEventListener('click', function() {
+            console.log('Bouton de suppression d\'image existante cliqué.');
             this.closest('.new-image-input').remove();
         });
     });

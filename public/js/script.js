@@ -139,4 +139,43 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll(".fade-in-up").forEach((element) => {
         contactObserver.observe(element);
     });
+
+    // Gestion de la lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.querySelector('.lightbox-caption');
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const img = item.querySelector('img');
+            const title = item.querySelector('.gallery-overlay h3')?.textContent || '';
+
+            lightboxImg.src = img.src;
+            lightboxCaption.textContent = title;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Empêche le défilement
+        });
+    });
+
+    // Fermer la lightbox en cliquant sur le bouton de fermeture
+    document.querySelector('.lightbox-close').addEventListener('click', () => {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = ''; // Réactive le défilement
+    });
+
+    // Fermer la lightbox en cliquant en dehors de l'image
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Fermer la lightbox avec la touche Echap
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
 });

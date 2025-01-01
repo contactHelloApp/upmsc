@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const id = this.dataset.id;
 
             // Changer l'action et la méthode du formulaire pour l'édition
-            form.action = `/admin/formations/${id}`;
+            form.action = `{{ url('/admin/formations') }}/${id}`;
             form.method = 'POST';
             form.innerHTML += `@method('PUT')`;
 
@@ -176,7 +176,9 @@ document.addEventListener('DOMContentLoaded', function() {
             // Afficher l'image existante
             const previewDiv = document.getElementById('preview-image');
             if (formation.image) {
-                previewDiv.innerHTML = `<img src="${formation.image}" class="img-thumbnail" style="max-height: 100px">`;
+                // Ajouter le préfixe storage/ à l'URL de l'image
+                const imageUrl = `{{ asset('storage') }}/${formation.image}`;
+                previewDiv.innerHTML = `<img src="${imageUrl}" class="img-thumbnail" style="max-height: 100px">`;
             } else {
                 previewDiv.innerHTML = '';
             }
@@ -207,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
         button.addEventListener('click', function() {
             if (confirm('Voulez-vous vraiment supprimer cette formation ?')) {
                 const id = this.dataset.id;
-                fetch(`/admin/programmes/formations/${id}`, {
+                fetch(`{{ url('/admin/formations') }}/${id}`, {
                     method: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': '{{ csrf_token() }}',

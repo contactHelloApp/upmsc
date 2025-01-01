@@ -71,25 +71,20 @@ Route::prefix('admin')->group(function () {
         Route::get('/inscriptions/{inscription}/download', [AdminInscriptionController::class, 'download'])
             ->name('admin.inscriptions.download');
 
+        // Routes pour les programmes
         Route::get('/programmes/edit', [ProgrammesController::class, 'edit'])
             ->name('admin.programmes.edit');
-        Route::put('/programmes', [ProgrammesController::class, 'update'])
-            ->name('admin.formations.update');
-        Route::delete('/programmes/formations/{id}', [ProgrammesController::class, 'deleteFormation'])
-            ->name('admin.formations.delete');
-
-        // Routes pour la gestion des formations
-        Route::get('/admin/formations', [ProgrammesController::class, 'edit'])
-            ->name('admin.formations.edit');
-        Route::post('/admin/formations', [ProgrammesController::class, 'store'])
-            ->name('admin.formations.store');
-        Route::put('/admin/formations/{id}', [ProgrammesController::class, 'update'])
-            ->name('admin.formations.update');
-        Route::delete('/admin/formations/{id}', [ProgrammesController::class, 'deleteFormation'])
-            ->name('admin.formations.delete');
 
         // Route pour la mise à jour du hero
-        Route::put('/pages/programmes/hero', [ProgrammesController::class, 'updateHero'])
+        Route::put('/pages/programmes', [ProgrammesController::class, 'updateHero'])
             ->name('admin.pages.programmes.update');
+
+        // Routes pour la gestion des formations
+        Route::post('/formations', [ProgrammesController::class, 'store'])
+            ->name('admin.formations.store');
+        Route::put('/formations/{id}', [ProgrammesController::class, 'update'])
+            ->name('admin.formations.update');
+        Route::delete('/formations/{id}', [ProgrammesController::class, 'deleteFormation'])
+            ->name('admin.formations.delete');
     });
 });

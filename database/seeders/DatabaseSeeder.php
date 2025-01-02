@@ -10,9 +10,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             AdminSeeder::class,
-            PagesSeeder::class,
-            GalleryImagesSeeder::class,
-            ProgrammesSeeder::class,
+            // PagesSeeder::class,
+            // GalleryImagesSeeder::class,
+            // ProgrammesSeeder::class,
         ]);
     }
 }

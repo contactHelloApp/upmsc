@@ -1,14 +1,15 @@
 <section class="section" id="contact">
+    <h2 class="section-title">Contactez-nous</h2>
     <div class="contact-wrapper">
         <div class="contact-info">
             <div class="contact-grid">
                 <div class="contact-item">
                     <h4>Adresse</h4>
-                    <p>UPMSC Bamako, Rue de la République</p>
+                    <p>Université Mary Saint Claire</p>
                 </div>
                 <div class="contact-item">
                     <h4>Téléphone</h4>
-                    <p>+223 44 80 01 01</p>
+                    <p>+(223) 73 61 61 68</p>
                 </div>
                 <div class="contact-item">
                     <h4>Email</h4>
@@ -17,13 +18,20 @@
             </div>
         </div>
         <div class="contact-form">
-            <h2>Nous contacter</h2>
-            <form>
-                <input type="text" name="nom" placeholder="Nom" />
-                <input type="email" name="email" placeholder="Email" />
-                <textarea name="message" placeholder="Message"></textarea>
-                <button class="btn">Envoyer</button>
-            </form>
+            <div class="contact-form-fields">
+                <div class="form-group">
+                    <input type="text" placeholder="Nom" />
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" />
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Message"></textarea>
+                </div>
+                <a href="mailto:info@univmarysaintclaire.com?subject=Contact depuis le site web&body=Bonjour,%0D%0A%0D%0AJe souhaite avoir des informations concernant...%0D%0A%0D%0ACordialement," class="btn">
+                    Envoyer un message
+                </a>
+            </div>
         </div>
     </div>
     <div class="map-container">
@@ -37,8 +45,6 @@
         </iframe>
     </div>
     <div class="contact-section">
-        <h2>Contactez-nous</h2>
-
         <!-- Lien mailto avec sujet et corps pré-remplis -->
         <a href="mailto:info@univmarysaintclaire.com?subject=Contact depuis le site web&body=Bonjour,%0D%0A%0D%0AJe souhaite avoir des informations concernant...%0D%0A%0D%0ACordialement,">
             Nous envoyer un email

@@ -889,3 +889,45 @@
 #gallery-content {
     min-height: 400px; /* Évite les sauts de page */
 }
+
+/* Styles pour la section contact */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Change le ratio pour donner plus d'espace au formulaire */
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.contact-form {
+    width: 100%;
+}
+
+.contact-form-fields {
+    width: 100%;
+}
+
+.contact-form-fields .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.contact-form-fields input,
+.contact-form-fields textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.contact-form-fields textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr; /* Passe en une seule colonne sur mobile */
+    }
+}

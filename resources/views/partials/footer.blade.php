@@ -18,8 +18,8 @@
                 <h3>Contact</h3>
                 <ul>
                     <li><i class="fas fa-map-marker-alt"></i> 123 Rue de l'Université, Bamako</li>
-                    <li><i class="fas fa-phone"></i> +223 20 20 20 20</li>
-                    <li><i class="fas fa-envelope"></i> contact@upmsc.edu.ml</li>
+                    <li><i class="fas fa-phone"></i> +(223) 73 61 61 68</li>
+                    <li><i class="fas fa-envelope"></i> info@univmarysaintclaire.com</li>
                 </ul>
             </div>
             <div class="footer-social">

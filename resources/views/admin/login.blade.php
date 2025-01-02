@@ -5,7 +5,7 @@
 @section('content')
 <div class="login-card">
     <div class="login-header">
-        <img src="{{ asset('images/logo.png') }}" alt="UPMSC Logo">
+        <img src="{{ asset('images/logo/logo.png') }}" alt="UPMSC Logo">
         <h1>Administration UPMSC</h1>
         <p class="text-muted">Connectez-vous pour accéder au tableau de bord</p>
     </div>

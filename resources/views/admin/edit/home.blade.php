@@ -39,7 +39,7 @@
                                     <input type="file" class="form-control" id="hero_image" name="hero_image">
                                     @if($page->hero_image)
                                         <div class="mt-2">
-                                            <img src="{{ asset($page->hero_image) }}"
+                                            <img src="{{ asset('storage/' . $page->hero_image) }}"
                                                 class="img-thumbnail" style="max-height: 200px" alt="Image principale">
                                         </div>
                                     @endif
@@ -49,7 +49,7 @@
                                     <input type="file" class="form-control" id="hero_image_2" name="hero_image_2">
                                     @if($page->hero_image_2)
                                         <div class="mt-2">
-                                            <img src="{{ asset($page->hero_image_2) }}"
+                                            <img src="{{ asset('storage/' . $page->hero_image_2) }}"
                                                 class="img-thumbnail" style="max-height: 200px" alt="Image 2">
                                         </div>
                                     @endif
@@ -59,7 +59,7 @@
                                     <input type="file" class="form-control" id="hero_image_3" name="hero_image_3">
                                     @if($page->hero_image_3)
                                         <div class="mt-2">
-                                            <img src="{{ asset($page->hero_image_3) }}"
+                                            <img src="{{ asset('storage/' . $page->hero_image_3) }}"
                                                 class="img-thumbnail" style="max-height: 200px" alt="Image 3">
                                         </div>
                                     @endif

@@ -70,9 +70,9 @@
                                 <h5 class="card-title mb-0">Galerie photos</h5>
                             </div>
                             <p class="card-text">Gérer les images de la galerie du site.</p>
-                            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                            <a href="{{ route('admin.pages.home.edit') }}#gallerySection" class="btn btn-danger">
                                 <i class="bi bi-image"></i> Gérer
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>

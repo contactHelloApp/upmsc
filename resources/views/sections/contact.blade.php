@@ -12,7 +12,7 @@
                 </div>
                 <div class="contact-item">
                     <h4>Email</h4>
-                    <p><a href="mailto:contact@upmsc.edu.ml">contact@upmsc.edu.ml</a></p>
+                    <p><a href="mailto:info@univmarysaintclaire.com">info@univmarysaintclaire.com</a></p>
                 </div>
             </div>
         </div>
@@ -35,5 +35,13 @@
             allowfullscreen=""
             frameborder="0">
         </iframe>
+    </div>
+    <div class="contact-section">
+        <h2>Contactez-nous</h2>
+
+        <!-- Lien mailto avec sujet et corps pré-remplis -->
+        <a href="mailto:info@univmarysaintclaire.com?subject=Contact depuis le site web&body=Bonjour,%0D%0A%0D%0AJe souhaite avoir des informations concernant...%0D%0A%0D%0ACordialement,">
+            Nous envoyer un email
+        </a>
     </div>
 </section>

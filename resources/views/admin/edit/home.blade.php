@@ -218,6 +218,13 @@ document.addEventListener('DOMContentLoaded', function() {
             this.closest('.new-image-input').remove();
         });
     });
+
+    // Ouvrir automatiquement la section galerie si l'URL contient #gallerySection
+    if (window.location.hash === '#gallerySection') {
+        const galleryCollapse = new bootstrap.Collapse(document.querySelector('#gallerySection'), {
+            show: true
+        });
+    }
 });
 </script>
 @endpush

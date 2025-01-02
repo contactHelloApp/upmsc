@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\ContactController as AdminContactController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\Admin\ProgrammesController;
+use Illuminate\Support\Facades\Mail;
 
 // Routes publiques
 Route::get('/', [PageController::class, 'index'])->name('home');
@@ -87,4 +88,18 @@ Route::prefix('admin')->group(function () {
         Route::delete('/formations/{id}', [ProgrammesController::class, 'deleteFormation'])
             ->name('admin.formations.delete');
     });
+});
+
+// Redirection de la route 'login' vers 'admin.login'
+Route::get('/login', function () {
+    return redirect()->route('admin.login');
+})->name('login');
+
+Route::get('/test-mail', function () {
+    Mail::raw('Test email', function($message) {
+        $message->to('info@univmarysaintclaire.com')
+                ->subject('Test Email');
+    });
+
+    return 'Email envoyé !';
 });

@@ -11,6 +11,7 @@
     <link href="{{ asset('css/inscription.css') }}" rel="stylesheet">
     <script src="{{ asset('js/script.js') }}" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo/logo.png') }}">
 </head>
 <body>
     @include('partials.navbar')

@@ -6,6 +6,7 @@
     <title>Administration - @yield('title', 'UPMSC')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo/logo.png') }}">
     <style>
         :root {
             --sidebar-width: 250px;
@@ -68,7 +69,8 @@
         }
 
         .top-bar {
-            background: white;
+            background: #2c3e50;
+            color: white;
             padding: 1rem 2rem;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             margin-bottom: 2rem;

@@ -14,10 +14,13 @@ class PageController extends Controller
         // Récupérer les données de la page d'accueil
         $page = Page::where('name', 'home')->first();
 
-        // Récupérer les images de la galerie avec pagination
+        // Récupérer les images de la galerie avec pagination pour l'affichage principal
         $gallery_images = GalleryImage::paginate(6);
 
-        return view('pages.home', compact('page', 'gallery_images'));
+        // Récupérer toutes les images pour la modal
+        $all_gallery_images = GalleryImage::all();
+
+        return view('pages.home', compact('page', 'gallery_images', 'all_gallery_images'));
     }
 
     public function programmes()

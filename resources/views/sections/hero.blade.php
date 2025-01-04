@@ -13,6 +13,6 @@
     <div class="hero-content">
         <h1>{{ $page->hero_title }}</h1>
         <p>{{ $page->hero_description }}</p>
-        <a class="btn" href="#programmes">Découvrir nos programmes</a>
+        <a class="btn" href="#presentation">Découvrir nos programmes</a>
     </div>
 </section>

@@ -393,7 +393,7 @@
           </div>
 
           <div class="teacher-image-container">
-            <img src="{{ asset('images/others/teacher.png') }}" alt="Excellence académique">
+            <img src="{{ asset('images/others/teacher2.png') }}" alt="Excellence académique">
             <div class="teacher-image-overlay">
               <h4>Excellence Académique</h4>
               <p>Des formateurs qualifiés et un enseignement de qualité internationale</p>

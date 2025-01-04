@@ -263,4 +263,49 @@ document.addEventListener('DOMContentLoaded', function() {
 
     initLightbox();
     initGalleryPagination();
+
+    // Gestion de la modal galerie complète
+    const galleryModal = document.getElementById('gallery-modal');
+    const viewAllBtn = document.getElementById('view-all-gallery');
+    const galleryModalClose = document.querySelector('.gallery-modal-close');
+
+    if (viewAllBtn && galleryModal) {
+        viewAllBtn.addEventListener('click', () => {
+            galleryModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        galleryModalClose.addEventListener('click', () => {
+            galleryModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Fermer la modal en cliquant en dehors du contenu
+        galleryModal.addEventListener('click', (e) => {
+            if (e.target === galleryModal) {
+                galleryModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Permettre l'ouverture de la lightbox depuis la modal
+        document.querySelectorAll('.gallery-modal-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                const title = item.querySelector('.gallery-modal-overlay h3')?.textContent || '';
+
+                lightboxImg.classList.add('loading');
+
+                const fullImage = new Image();
+                fullImage.src = img.src;
+
+                fullImage.onload = () => {
+                    lightboxImg.src = fullImage.src;
+                    lightboxImg.classList.remove('loading');
+                    lightbox.classList.add('active');
+                    lightboxCaption.textContent = title;
+                };
+            });
+        });
+    }
 });
